@@ -2,6 +2,8 @@ package skillsync
 
 import (
 	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -133,7 +135,7 @@ func readState(dir string) (state, error) {
 		return state{}, err
 	}
 	var s state
-	if err := json.Unmarshal(raw, &s); err != nil {
+	if err := jsonv2.Unmarshal(raw, &s, json.DefaultOptionsV1()); err != nil {
 		return state{}, fmt.Errorf("%w: parse %s: %v", ErrStateCorrupt, statePath(dir), err)
 	}
 	if s.Schema > stateSchema || s.Schema < 1 {
@@ -192,7 +194,7 @@ func validIdentityParts(serialized string) bool {
 }
 func writeState(dir string, s state) error {
 	s.Schema = stateSchema
-	raw, err := json.MarshalIndent(s, "", "  ")
+	raw, err := jsonv2.Marshal(s, json.DefaultOptionsV1(), jsontext.WithIndent("  "))
 	if err != nil {
 		return err
 	}
@@ -255,7 +257,7 @@ func importLegacy(dir string, legacy LegacyImport, suppliedCLI ...Identity) (plu
 		Skills        map[string]string `json:"skills"`
 		WBVersion     string            `json:"wb_version"`
 	}
-	if err := json.Unmarshal(raw, &marker); err != nil {
+	if err := jsonv2.Unmarshal(raw, &marker, json.DefaultOptionsV1()); err != nil {
 		return pluginState{}, fmt.Errorf("%w: parse legacy marker: %v", ErrStateCorrupt, err)
 	}
 	if marker.SchemaVersion != 1 || len(marker.Skills) == 0 {

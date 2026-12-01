@@ -3,6 +3,7 @@ package skillsync
 import (
 	"context"
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -913,7 +914,7 @@ func (t *transaction) writeJournal() error {
 	}
 	// recoveryJournal contains only fixed acyclic scalar and slice values, so
 	// encoding/json's Marshal cannot fail for this transaction-owned graph.
-	raw, _ := json.Marshal(recoveryJournal{Schema: 2, ID: strings.TrimPrefix(t.id, transactionPrefix), Transaction: t.id, Changes: changes})
+	raw, _ := jsonv2.Marshal(recoveryJournal{Schema: 2, ID: strings.TrimPrefix(t.id, transactionPrefix), Transaction: t.id, Changes: changes}, json.DefaultOptionsV1())
 	if _, err := writeAtomically(t.dir, ".cli-helpers-skills-recovery-*", filepath.Join(t.dir, recoveryFileName), raw, transactionOperations.syncDirectory); err != nil {
 		return err
 	}
@@ -996,7 +997,7 @@ func readRecoveryJournal(dir string) (recoveryJournal, string, string, error) {
 		return recoveryJournal{}, "", "", err
 	}
 	var journal recoveryJournal
-	if err := json.Unmarshal(raw, &journal); err != nil || !validJournal(journal) {
+	if err := jsonv2.Unmarshal(raw, &journal, json.DefaultOptionsV1()); err != nil || !validJournal(journal) {
 		return recoveryJournal{}, "", "", fmt.Errorf("%w: invalid recovery journal", ErrStateCorrupt)
 	}
 	txDir := filepath.Join(dir, journal.Transaction)

@@ -3,6 +3,7 @@ package cliinstall
 import (
 	"context"
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"strings"
 
 	"github.com/strongo/buildinfo"
@@ -49,7 +50,7 @@ func identify(ctx context.Context, env Env, path string, target Entry) identifyR
 	}
 	res.captureOutput(out)
 	var vj buildinfo.VersionJSON
-	if json.Unmarshal(out, &vj) == nil && vj.Name == target.ID {
+	if jsonv2.Unmarshal(out, &vj, json.DefaultOptionsV1()) == nil && vj.Name == target.ID {
 		res.matched = true
 		res.version = normalizeNoneUnknown(vj.Version)
 		res.commit = normalizeNoneUnknown(vj.Commit)

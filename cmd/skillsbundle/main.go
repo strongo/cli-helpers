@@ -6,13 +6,13 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"os"
 
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 	"github.com/strongo/cli-helpers/skillsync"
 	"github.com/strongo/cli-helpers/skillsync/producer"
 )
@@ -58,7 +58,7 @@ func readDescriptor(name string) (skillsync.BundleDescriptor, error) {
 		return skillsync.BundleDescriptor{}, fmt.Errorf("read descriptor: %w", err)
 	}
 	var descriptor skillsync.BundleDescriptor
-	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder := jsoncompat.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&descriptor); err != nil {
 		return skillsync.BundleDescriptor{}, fmt.Errorf("decode descriptor: %w", err)

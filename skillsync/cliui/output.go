@@ -2,11 +2,11 @@
 package cliui
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"strings"
 
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 	"github.com/strongo/cli-helpers/skillsync"
 )
 
@@ -37,11 +37,11 @@ func WriteTargetJSON(out io.Writer, reports []TargetReport) error {
 		items = append(items, payload)
 	}
 	if len(items) == 1 {
-		return json.NewEncoder(out).Encode(items[0])
+		return jsoncompat.Write(out, items[0], "")
 	}
-	return json.NewEncoder(out).Encode(struct {
+	return jsoncompat.Write(out, struct {
 		Targets []targetJSON `json:"targets"`
-	}{items})
+	}{items}, "")
 }
 
 // WriteJSON is retained for callers with core reports but no target identity.

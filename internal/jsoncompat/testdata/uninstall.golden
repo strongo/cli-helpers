@@ -1,0 +1,10 @@
+{
+  "host": "\u003c\u003e\u0026\u2028\u2029雪�",
+  "targets": [
+    {
+      "name": "tool",
+      "outcome": "uninstalled",
+      "method": "direct"
+    }
+  ]
+}

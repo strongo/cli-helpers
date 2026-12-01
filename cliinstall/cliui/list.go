@@ -1,11 +1,11 @@
 package cliui
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 
 	"github.com/strongo/cli-helpers/cliinstall"
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 )
 
 // listDocument is the --format json shape of WriteListJSON's single
@@ -117,7 +117,7 @@ func WriteListJSON(out, errOut io.Writer, host string, rows []Row) error {
 	for i, row := range rows {
 		doc.Targets[i] = rowToListJSON(row)
 	}
-	if err := json.NewEncoder(out).Encode(doc); err != nil {
+	if err := jsoncompat.Write(out, doc, ""); err != nil {
 		return err
 	}
 	writeWarnings(errOut, rows)

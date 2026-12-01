@@ -1,12 +1,12 @@
 package cliui
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"strings"
 
 	"github.com/strongo/cli-helpers/cliinstall"
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 )
 
 // UninstallRow is one target's combined catalog, relevance, and uninstall result.
@@ -106,7 +106,5 @@ func WriteUninstallJSON(out io.Writer, hostID string, rows []UninstallRow) error
 		doc.Targets = append(doc.Targets, target)
 	}
 
-	enc := json.NewEncoder(out)
-	enc.SetIndent("", "  ")
-	return enc.Encode(doc)
+	return jsoncompat.Write(out, doc, "  ")
 }
