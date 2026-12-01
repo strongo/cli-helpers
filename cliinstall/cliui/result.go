@@ -1,12 +1,12 @@
 package cliui
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"strings"
 
 	"github.com/strongo/cli-helpers/cliinstall"
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 	"github.com/strongo/cli-helpers/selfupdate"
 )
 
@@ -264,7 +264,7 @@ func WriteResultJSON(out, errOut io.Writer, host string, rows []Row, batchErr er
 	for i, row := range rows {
 		doc.Targets[i] = rowToResultJSON(row)
 	}
-	if err := json.NewEncoder(out).Encode(doc); err != nil {
+	if err := jsoncompat.Write(out, doc, ""); err != nil {
 		return err
 	}
 	writeWarnings(errOut, rows)

@@ -69,7 +69,10 @@ func TestLockCancellationRetryAndError(t *testing.T) {
 	if err := Lock(cancelled, competitor, time.Millisecond); !errors.Is(err, context.Canceled) {
 		t.Fatalf("cancelled Lock error = %v", err)
 	}
+	unlockDone := make(chan struct{})
+	defer func() { <-unlockDone }()
 	go func() {
+		defer close(unlockDone)
 		time.Sleep(5 * time.Millisecond)
 		_ = Unlock(owner)
 	}()

@@ -20,6 +20,8 @@ import (
 	"bytes"
 	"encoding/base64"
 	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"os"
 	"os/exec"
@@ -138,7 +140,7 @@ func recordRelease(root string, t target) error {
 			Name string `json:"name"`
 		} `json:"assets"`
 	}
-	if err := json.Unmarshal(out, &parsed); err != nil {
+	if err := jsonv2.Unmarshal(out, &parsed, json.DefaultOptionsV1()); err != nil {
 		return fmt.Errorf("decode gh output: %w", err)
 	}
 	names := make([]string, 0, len(parsed.Assets))
@@ -157,7 +159,7 @@ func recordRelease(root string, t target) error {
 	// never fail (no channels, funcs, cyclic references, or non-finite
 	// floats) — MarshalIndent's error is deliberately ignored rather than
 	// guarded by a dead, uncoverable branch.
-	payload, _ := json.MarshalIndent(snap, "", "  ")
+	payload, _ := jsonv2.Marshal(snap, json.DefaultOptionsV1(), jsontext.WithIndent("  "))
 	payload = append(payload, '\n')
 	return os.WriteFile(filepath.Join(root, "releases", t.id+".json"), payload, 0o644)
 }
@@ -177,7 +179,7 @@ func latestTag(t target) (string, error) {
 	var releases []struct {
 		TagName string `json:"tagName"`
 	}
-	if err := json.Unmarshal(out, &releases); err != nil {
+	if err := jsonv2.Unmarshal(out, &releases, json.DefaultOptionsV1()); err != nil {
 		return "", fmt.Errorf("decode gh release list: %w", err)
 	}
 	// `gh release list` returns newest-published first; the first match is

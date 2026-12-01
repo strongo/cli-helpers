@@ -2,11 +2,12 @@ package selfupdate
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"strings"
+
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 )
 
 // releaseJSON mirrors the subset of the GitHub release JSON this package
@@ -39,7 +40,7 @@ func (c Config) fetchReleases(ctx context.Context) ([]releaseJSON, error) {
 	}
 
 	var releases []releaseJSON
-	if err := json.NewDecoder(resp.Body).Decode(&releases); err != nil {
+	if err := jsoncompat.NewDecoder(resp.Body).Decode(&releases); err != nil {
 		return nil, fmt.Errorf("decode github releases: %w", err)
 	}
 	return releases, nil

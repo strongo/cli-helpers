@@ -2,12 +2,12 @@ package cliui
 
 import (
 	"bufio"
-	"encoding/json"
 	"fmt"
 	"io"
 	"strings"
 
 	"github.com/strongo/cli-helpers/cliinstall"
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 	"github.com/strongo/cli-helpers/selfupdate"
 	selfcliui "github.com/strongo/cli-helpers/selfupdate/cliui"
 )
@@ -365,7 +365,7 @@ func WriteUpgradeReportJSON(out, errOut io.Writer, host string, rows []UpgradeRo
 	for i, row := range rows {
 		doc.Targets[i] = rowToUpgradeJSON(row)
 	}
-	if err := json.NewEncoder(out).Encode(doc); err != nil {
+	if err := jsoncompat.Write(out, doc, ""); err != nil {
 		return err
 	}
 	writeUpgradeWarnings(errOut, rows)

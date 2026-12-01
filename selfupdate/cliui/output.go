@@ -1,7 +1,6 @@
 package cliui
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -10,6 +9,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/colorprofile"
 	"github.com/charmbracelet/x/ansi"
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 	"github.com/strongo/cli-helpers/selfupdate"
 )
 
@@ -81,7 +81,7 @@ func WriteOutcomeJSON(out io.Writer, outcome selfupdate.Outcome) error {
 	if outcome.Action == selfupdate.ActionUpdated || outcome.Action == selfupdate.ActionManagerExecuted {
 		oj.ShellRefreshHint = shellRefreshHint
 	}
-	return json.NewEncoder(out).Encode(oj)
+	return jsoncompat.Write(out, oj, "")
 }
 
 // WriteOutcome writes outcome's human-readable text form to out, and a
@@ -331,7 +331,7 @@ func WriteCheckJSON(out io.Writer, cfg selfupdate.Config, result selfupdate.Chec
 		payload.UpgradeHint = m.UpgradeHint
 		payload.ManagedUpdateExecutable = m.CanExecuteUpgrade()
 	}
-	return json.NewEncoder(out).Encode(payload)
+	return jsoncompat.Write(out, payload, "")
 }
 
 // WriteNextStep states what to actually do about an available update, which

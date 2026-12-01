@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -18,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 	"github.com/strongo/cli-helpers/skillsync"
 	"github.com/strongo/cli-helpers/skillsync/snapshot"
 )
@@ -165,7 +167,7 @@ func (s Source) list(ctx context.Context, owner, repository string, page int) ([
 		return nil, false, err
 	}
 	var releases []release
-	if err := json.Unmarshal(raw, &releases); err != nil {
+	if err := jsonv2.Unmarshal(raw, &releases, json.DefaultOptionsV1()); err != nil {
 		return nil, false, fmt.Errorf("%w: invalid GitHub releases response", skillsync.ErrInvalidConfig)
 	}
 	return releases, hasNextPage(headers.Get("Link")), nil
@@ -229,7 +231,7 @@ func (s Source) get(ctx context.Context, target string, limit int64) ([]byte, ht
 
 func decodeDescriptor(raw []byte) (skillsync.BundleDescriptor, error) {
 	var descriptor skillsync.BundleDescriptor
-	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder := jsoncompat.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&descriptor); err != nil {
 		return skillsync.BundleDescriptor{}, fmt.Errorf("%w: invalid release descriptor", skillsync.ErrInvalidConfig)

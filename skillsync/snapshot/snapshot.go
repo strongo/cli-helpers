@@ -6,6 +6,8 @@ import (
 	"archive/tar"
 	"bytes"
 	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -18,6 +20,7 @@ import (
 	"testing/fstest"
 	"time"
 
+	"github.com/strongo/cli-helpers/internal/jsoncompat"
 	"github.com/strongo/cli-helpers/skillsync"
 )
 
@@ -119,7 +122,7 @@ func (c Captured) DescriptorJSON(descriptor skillsync.BundleDescriptor) ([]byte,
 	if err != nil {
 		return nil, err
 	}
-	raw, _ := json.Marshal(descriptor)
+	raw, _ := jsonv2.Marshal(descriptor, json.DefaultOptionsV1())
 	return raw, nil
 }
 
@@ -139,7 +142,7 @@ func (c Captured) Write(w io.Writer, descriptor skillsync.BundleDescriptor) erro
 	if err != nil {
 		return err
 	}
-	raw, _ := json.Marshal(descriptor) // BundleDescriptor contains only marshalable value fields.
+	raw, _ := jsonv2.Marshal(descriptor, json.DefaultOptionsV1()) // BundleDescriptor contains only marshalable value fields.
 	tw := tar.NewWriter(w)
 	if err := writeEntry(tw, descriptorName, 0o644, raw); err != nil {
 		return err
@@ -274,7 +277,7 @@ func Unpack(artifact []byte, limits Limits) (skillsync.BundleDescriptor, fs.FS, 
 		return skillsync.BundleDescriptor{}, nil, fmt.Errorf("%w: archive descriptor missing", skillsync.ErrInvalidConfig)
 	}
 	var descriptor skillsync.BundleDescriptor
-	decoder := json.NewDecoder(bytes.NewReader(rawDescriptor))
+	decoder := jsoncompat.NewDecoder(bytes.NewReader(rawDescriptor))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&descriptor); err != nil {
 		return skillsync.BundleDescriptor{}, nil, fmt.Errorf("%w: invalid archive descriptor", skillsync.ErrInvalidConfig)
@@ -322,7 +325,7 @@ func (c Captured) writeEmbedDirectory(dir string, descriptor skillsync.BundleDes
 	if err := output.mkdir(dir, 0o755); err != nil {
 		return err
 	}
-	raw, _ := json.MarshalIndent(descriptor, "", "  ") // BundleDescriptor contains only marshalable value fields.
+	raw, _ := jsonv2.Marshal(descriptor, json.DefaultOptionsV1(), jsontext.WithIndent("  ")) // BundleDescriptor contains only marshalable value fields.
 	if err := output.writeFile(filepath.Join(dir, descriptorName), append(raw, '\n'), 0o644); err != nil {
 		return err
 	}
