@@ -13,7 +13,7 @@ func init() {
 			"results.\n\n" +
 			"DataTug reads inGitDB databases directly and connects to OpenVaultDB servers as " +
 			"`openvaultdb` catalogs; `datatug db copy` can move data into and out of both. Its " +
-			"own specifications are SpecScore artifacts.",
+			"own specifications are SpecsCore artifacts.",
 
 		Repository: "datatug/datatug",
 		// datatug has no self-update today; task-15 adds one built from

@@ -11,7 +11,7 @@ func init() {
 			"codebase into a SQLite knowledge graph and answers queries against it — callers, " +
 			"callees, blast-radius impact, and symbol-to-file paths — without a language " +
 			"server.\n\n" +
-			"CodeGrapher links source symbols to the SpecScore features, requirements and " +
+			"CodeGrapher links source symbols to the SpecsCore features, requirements and " +
 			"acceptance criteria they implement, so you can query which code a spec " +
 			"requirement actually touches.",
 

@@ -10,7 +10,7 @@ func init() {
 		Details: "Synchestra turns a git repository into a coordination protocol for AI agents: " +
 			"it manages the inputs (prompts, specifications, task queues) and outputs (code, " +
 			"documents, artifacts) of AI-driven development, keeping token usage minimal and " +
-			"humans in the loop. It is built on SpecScore, which defines the spec format " +
+			"humans in the loop. It is built on SpecsCore, which defines the spec format " +
 			"Synchestra adds orchestration on top of.\n\n" +
 			"Synchestra stores its own coordination state in inGitDB, so `ingitdb` can inspect " +
 			"and validate it directly, and DataTug can explore it.",
