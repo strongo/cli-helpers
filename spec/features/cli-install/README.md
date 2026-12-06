@@ -135,10 +135,10 @@ itself. The initial matrix, with the basis for each pair:
 | `wb` → `cover100` | `wb coverage` measures many repositories; `cover100` opens one repository's coverage as a zoomable treemap | wb and cover100 READMEs |
 | `specscore` → `wb` | lint every synced repository's specs through `wb`'s CI profile instead of one clone at a time | wb README, CI profile |
 | `specscore` → `ingitdb` | `specscore studio index` exports its facts as INGR recordsets, one of the record formats inGitDB stores natively; use `ingitdb` to keep your own structured project data in Git in the same format and check it with `ingitdb validate` | ingitdb `record-format` (Stable); specscore README Studio section |
-| `specscore` → `synchestra` | Synchestra turns the SpecScore features and plans you write into task queues AI agents claim and work from, tracking status in a separate state repository | synchestra README |
+| `specscore` → `synchestra` | Synchestra turns the SpecsCore features and plans you write into task queues AI agents claim and work from, tracking status in a separate state repository | synchestra README |
 | `specscore` → `chatwright` | verify conversational features with Chatwright scenarios alongside `specscore rehearse` acceptance scenarios | specscore and chatwright READMEs |
-| `specscore` → `codegrapher` | CodeGrapher links source symbols to the SpecScore artifacts they implement | codegrapher `specscore-source-traceability` (Stable) |
-| `chatwright` → `specscore` | specify the conversational behavior your Chatwright scenarios prove as SpecScore features, and lint them with `specscore spec lint` | chatwright README, specscore spec lint |
+| `specscore` → `codegrapher` | CodeGrapher links source symbols to the SpecsCore artifacts they implement | codegrapher `specscore-source-traceability` (Stable) |
+| `chatwright` → `specscore` | specify the conversational behavior your Chatwright scenarios prove as SpecsCore features, and lint them with `specscore spec lint` | chatwright README, specscore spec lint |
 | `codegrapher` → `specscore` | lint and query the specs CodeGrapher's traceability edges point to | codegrapher `specscore-source-traceability` (Stable) |
 | `codegrapher` → `wb` | let `wb` re-run `codegrapher sync` automatically after it updates a checkout | wb README, lifecycle hooks |
 | `codegrapher` → `cover100` | pair CodeGrapher's call graph with cover100's coverage treemap to find heavily called code that lacks tests | codegrapher and cover100 READMEs |
@@ -147,7 +147,7 @@ itself. The initial matrix, with the basis for each pair:
 | `ovdb` → `ingitdb` | inGitDB is one of OpenVaultDB's pluggable storage engines; `ingitdb` validates and edits that data directly | ovdb README |
 | `ovdb` → `datatug` | DataTug connects to a running `ovdb serve` database as an `openvaultdb` catalog with a scoped OpenVaultDB token, so you can query it and copy data out of it from DataTug's CLI and Web UI, under the server's own access policies | datatug `pkg/openvaultdb` + `docs/layered-acl-publication.md` (shipped) |
 | `synchestra` → `ingitdb` | Synchestra uses inGitDB as its storage engine; `ingitdb` inspects and validates that state | synchestra README |
-| `synchestra` → `specscore` | lint and scaffold the SpecScore features and plans Synchestra coordinates | synchestra README |
+| `synchestra` → `specscore` | lint and scaffold the SpecsCore features and plans Synchestra coordinates | synchestra README |
 | `synchestra` → `datatug` | query and explore the inGitDB-stored project state in DataTug | synchestra README, datatug `go.mod` |
 | `synchestra` → `ovdb` | OpenVaultDB's default engine is inGitDB, the same engine Synchestra stores state in; `ovdb serve` puts an inGitDB database behind an HTTP API with scoped, revocable tokens for tools that do not work in Git | ovdb README + `ovdb init --engine` default; synchestra README Storage |
 | `synchestra` → `chatwright` | prove a delivered conversational agent with deterministic Chatwright scenario runs | chatwright README |
@@ -157,9 +157,9 @@ itself. The initial matrix, with the basis for each pair:
 | `ingitdb` → `specscore` | `specscore studio index` exports an ecosystem's spec, code-graph and manifest facts as INGR recordsets, a record format your inGitDB collections already support | specscore README Studio section; ingitdb `record-format` (Stable) |
 | `datatug` → `ingitdb` | create, validate and edit the inGitDB databases DataTug reads | datatug `go.mod` |
 | `datatug` → `ovdb` | run a user-owned OpenVaultDB server with `ovdb serve`, then register it in DataTug as an `openvaultdb` catalog to query it under that server's access policies | datatug `pkg/openvaultdb` + `docs/layered-acl-publication.md` (shipped) |
-| `datatug` → `specscore` | if you're contributing to or extending DataTug, its own specifications are SpecScore artifacts — read and lint them with `specscore spec lint` | datatug README, `spec/` |
+| `datatug` → `specscore` | if you're contributing to or extending DataTug, its own specifications are SpecsCore artifacts — read and lint them with `specscore spec lint` | datatug README, `spec/` |
 | `sneat` → `chatwright` | verify conversational flows and agent actions in Sneat using Chatwright scenarios | sneat and chatwright READMEs |
-| `sneat` → `specscore` | specify and validate Sneat actions, domain schemas, and plans as SpecScore features | sneat README, specscore spec lint |
+| `sneat` → `specscore` | specify and validate Sneat actions, domain schemas, and plans as SpecsCore features | sneat README, specscore spec lint |
 
 Listing order per host is the order of its rows above.
 

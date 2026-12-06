@@ -24,7 +24,7 @@ func init() {
 			"that `ingitdb validate` checks.\n\n" +
 			"inGitDB is the default storage engine for OpenVaultDB and the store behind " +
 			"Synchestra's coordination state; DataTug queries inGitDB databases, and " +
-			"SpecScore Studio exports facts as INGR, one of inGitDB's record formats.",
+			"SpecsCore Studio exports facts as INGR, one of inGitDB's record formats.",
 
 		Repository: "ingitdb/ingitdb-cli",
 		// Homebrew, Scoop and WinGet are all redirect-only here, matching

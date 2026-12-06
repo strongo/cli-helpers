@@ -24,11 +24,11 @@ var matrixRows = []relevanceRow{
 
 	{"specscore", "wb", "lint every synced repository's specs through `wb`'s CI profile instead of one clone at a time"},
 	{"specscore", "ingitdb", "`specscore studio index` exports its facts as INGR recordsets, one of the record formats inGitDB stores natively; use `ingitdb` to keep your own structured project data in Git in the same format and check it with `ingitdb validate`"},
-	{"specscore", "synchestra", "Synchestra turns the SpecScore features and plans you write into task queues AI agents claim and work from, tracking status in a separate state repository"},
+	{"specscore", "synchestra", "Synchestra turns the SpecsCore features and plans you write into task queues AI agents claim and work from, tracking status in a separate state repository"},
 	{"specscore", "chatwright", "verify conversational features with Chatwright scenarios alongside `specscore rehearse` acceptance scenarios"},
-	{"specscore", "codegrapher", "CodeGrapher links source symbols to the SpecScore artifacts they implement"},
+	{"specscore", "codegrapher", "CodeGrapher links source symbols to the SpecsCore artifacts they implement"},
 
-	{"chatwright", "specscore", "specify the conversational behavior your Chatwright scenarios prove as SpecScore features, and lint them with `specscore spec lint`"},
+	{"chatwright", "specscore", "specify the conversational behavior your Chatwright scenarios prove as SpecsCore features, and lint them with `specscore spec lint`"},
 
 	{"codegrapher", "specscore", "lint and query the specs CodeGrapher's traceability edges point to"},
 	{"codegrapher", "wb", "let `wb` re-run `codegrapher sync` automatically after it updates a checkout"},
@@ -41,7 +41,7 @@ var matrixRows = []relevanceRow{
 	{"ovdb", "datatug", "DataTug connects to a running `ovdb serve` database as an `openvaultdb` catalog with a scoped OpenVaultDB token, so you can query it and copy data out of it from DataTug's CLI and Web UI, under the server's own access policies"},
 
 	{"synchestra", "ingitdb", "Synchestra uses inGitDB as its storage engine; `ingitdb` inspects and validates that state"},
-	{"synchestra", "specscore", "lint and scaffold the SpecScore features and plans Synchestra coordinates"},
+	{"synchestra", "specscore", "lint and scaffold the SpecsCore features and plans Synchestra coordinates"},
 	{"synchestra", "datatug", "query and explore the inGitDB-stored project state in DataTug"},
 	{"synchestra", "ovdb", "OpenVaultDB's default engine is inGitDB, the same engine Synchestra stores state in; `ovdb serve` puts an inGitDB database behind an HTTP API with scoped, revocable tokens for tools that do not work in Git"},
 	{"synchestra", "chatwright", "prove a delivered conversational agent with deterministic Chatwright scenario runs"},
@@ -53,7 +53,7 @@ var matrixRows = []relevanceRow{
 
 	{"datatug", "ingitdb", "create, validate and edit the inGitDB databases DataTug reads"},
 	{"datatug", "ovdb", "run a user-owned OpenVaultDB server with `ovdb serve`, then register it in DataTug as an `openvaultdb` catalog to query it under that server's access policies"},
-	{"datatug", "specscore", "if you're contributing to or extending DataTug, its own specifications are SpecScore artifacts — read and lint them with `specscore spec lint`"},
+	{"datatug", "specscore", "if you're contributing to or extending DataTug, its own specifications are SpecsCore artifacts — read and lint them with `specscore spec lint`"},
 	{"sneat", "chatwright", "verify conversational flows and agent actions in Sneat using Chatwright scenarios"},
-	{"sneat", "specscore", "specify and validate Sneat actions, domain schemas, and plans as SpecScore features"},
+	{"sneat", "specscore", "specify and validate Sneat actions, domain schemas, and plans as SpecsCore features"},
 }
