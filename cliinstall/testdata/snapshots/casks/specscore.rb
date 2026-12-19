@@ -25,7 +25,7 @@ cask "specscore" do
 
   name "specscore"
   desc "SpecScore CLI — lint, validate, and navigate Markdown specifications."
-  homepage "https://specscore.md"
+  homepage "https://specscore.org"
 
   livecheck do
     skip "Auto-generated on release."

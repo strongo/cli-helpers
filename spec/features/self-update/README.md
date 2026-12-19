@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
 # Feature: Self-Update Library
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=explore) | [Edit](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=edit) | [Ask question](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=ask) | [Request change](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=explore) | [Edit](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=edit) | [Ask question](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=ask) | [Request change](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/self-update?op=request-change) |
 **Status:** Stable
 **Source Ideas:** —
 
@@ -627,4 +627,4 @@ behavior above is inherited, not restated.
   package?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
