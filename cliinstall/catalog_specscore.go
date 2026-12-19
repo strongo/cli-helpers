@@ -5,7 +5,7 @@ import "github.com/strongo/cli-helpers/selfupdate"
 func init() {
 	register(Entry{
 		ID:          "specscore",
-		Homepage:    "https://specscore.md",
+		Homepage:    "https://specscore.org",
 		Description: "Lint, query, and scaffold SpecsCore specifications.",
 		Details: "SpecsCore is the CLI for SpecsCore: it lints spec trees against structural " +
 			"conventions, validates a project's features/plans/tasks, and scaffolds new spec " +

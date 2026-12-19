@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
 # Feature: Daemon Lifecycle Primitives
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=explore) | [Edit](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=edit) | [Ask question](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=ask) | [Request change](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=explore) | [Edit](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=edit) | [Ask question](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=ask) | [Request change](https://specscore.studio/app/github.com/strongo/cli-helpers/spec/features/daemon-lifecycle?op=request-change) |
 **Status:** Implementing
 **Source Ideas:** —
 
@@ -131,4 +131,4 @@ matching call terminates it, and afterwards both functions report
   daemon continue choosing its own create/no-follow policy?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
